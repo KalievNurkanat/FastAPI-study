@@ -9,4 +9,7 @@ class Profile(UserMixin, Base):
     _user_back_populated = "profile"
     first_name: Mapped[str | None] = mapped_column(String(45))
     last_name: Mapped[str | None] = mapped_column(String(45))
+
+    def __str__(self):
+        return f"Profile: {self.first_name}"
     

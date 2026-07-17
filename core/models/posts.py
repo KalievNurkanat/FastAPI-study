@@ -10,5 +10,9 @@ class Post(UserMixin, Base):
     title: Mapped[str] = mapped_column(String(45))
     body: Mapped[str] = mapped_column(Text)
     date: Mapped[datetime.date]
+
+    def __str__(self):
+        return f"{self.title}, {self.date}"
+
     
 
