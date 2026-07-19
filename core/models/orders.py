@@ -16,10 +16,12 @@ class Order(Base):
     )
     products: Mapped[list["Product"]] = relationship(
         secondary="order_product_association",
-        back_populates="orders"
+        back_populates="orders",
+        overlaps="order_details"
     )
     product_details: Mapped[list["OrderProduct"]] = relationship(
-        back_populates="order"
+        back_populates="order",
+        overlaps="orders, products"
     )
 
     

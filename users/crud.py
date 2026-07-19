@@ -172,18 +172,35 @@ async def get_from_association(session: AsyncSession) -> list[Order]:
     return list(orders)
 
 
+async def get_products_with_orders(session: AsyncSession) -> list[Product]:
+    stmt = (
+        select(Product).
+        options(selectinload(Product.orders),
+        ).order_by(Product.id)
+    )
+    product = await session.scalars(stmt)
+    return list(product)
+
+
 async def demo_m2m(session: AsyncSession):
     # orders = await get_orders_with_products(session=session)
     # for order in orders:
     #     print("Order:", order.id, order.promocode, order.created_at, "Products:")
     #     for product in order.products:
     #         print(product.id, product.title, product.price, )
-    orders = await get_from_association(session)
-    for order in orders:
-        print(order.id, order.promocode, order.created_at, "Products")
-        for order_products in order.product_details:
-            print("-", order_products.product.title,
-                  order_products.count)
+
+    # orders = await get_from_association(session)
+    # for order in orders:
+    #     print(order.id, order.promocode, order.created_at, "Products")
+    #     for order_products in order.product_details:
+    #         print("-", order_products.product.title,
+    #               order_products.count)
+
+    products = await get_products_with_orders(session=session)
+    for product in products:
+        print(product.id, product.title, product.price, "orders:")
+        for order in product.orders:
+            print(order.id, order.promocode)
 
     
 async def main():

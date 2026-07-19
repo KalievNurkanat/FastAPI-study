@@ -14,14 +14,18 @@ class Product(Base):
     price: Mapped[int]
     orders: Mapped[list["Order"]] = relationship(
         secondary="order_product_association",
-        back_populates="products"
+        back_populates="products",
+        overlaps="products_details"
     )
     order_details: Mapped[list["OrderProduct"]] = relationship(
-        back_populates="product"
+        back_populates="product",
+        overlaps="orders, products"
     )
     
-
     __table_args__ = (
         CheckConstraint("price >= 0",
                         name="check_price"),
     )
+
+
+

@@ -23,7 +23,7 @@ class DatabaseHelper:
     #     )
         # return session
     
-    async def session_deb(self) -> AsyncSession:                                                      
+    async def session_deb(self):                                                      
         async with self.session_factory() as session:
             yield session
             await session.close()

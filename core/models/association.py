@@ -18,16 +18,27 @@ class OrderProduct(Base):
         ),
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
     order_id: Mapped[int] = mapped_column(
         ForeignKey("orders.id")
     )
     product_id: Mapped[int] = mapped_column(
         ForeignKey("products.id")
     )
-    count: Mapped[int] = mapped_column(default=1, server_default="1")
+    count: Mapped[int] = mapped_column(
+        default=1,
+        server_default="1"
+    )
     # unit_price: Mapped[int] = mapped_column(default=1)
-    order: Mapped["Order"] = relationship(back_populates="product_details")
-    product: Mapped["Product"] = relationship(back_populates="order_details")
+    order: Mapped["Order"] = relationship(
+        back_populates="product_details", 
+        overlaps="orders, products"
+    )
+    product: Mapped["Product"] = relationship(
+        back_populates="order_details",
+        overlaps="orders, products"
+    )
 
 
