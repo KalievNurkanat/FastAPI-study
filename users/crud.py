@@ -1,4 +1,3 @@
-import asyncio
 from datetime import date
 
 from sqlalchemy import select
@@ -89,6 +88,13 @@ async def users_with_profiles_and_posts(session: AsyncSession):
         print(profile.user.post)
 
 
+
+
+
+
+
+
+
 async def create_order(session: AsyncSession,
                        promocode: str | None = None) -> Order:
     order = Order(promocode=promocode)
@@ -101,7 +107,7 @@ async def create_product(
         session: AsyncSession,
         title: Mapped[str],
         description: Mapped[str],
-                        price: Mapped[int]) -> Product:
+        price: Mapped[int]) -> Product:
     product = Product(title=title, description=description, price=price)
     session.add(product)
     await session.commit()
@@ -182,46 +188,3 @@ async def get_products_with_orders(session: AsyncSession) -> list[Product]:
     product = await session.scalars(stmt)
     return list(product)
 
-
-async def demo_m2m(session: AsyncSession):
-    # orders = await get_orders_with_products(session=session)
-    # for order in orders:
-    #     print("Order:", order.id, order.promocode, order.created_at, "Products:")
-    #     for product in order.products:
-    #         print(product.id, product.title, product.price, )
-
-    # orders = await get_from_association(session)
-    # for order in orders:
-    #     print(order.id, order.promocode, order.created_at, "Products")
-    #     for order_products in order.product_details:
-    #         print("-", order_products.product.title,
-    #               order_products.count)
-
-    products = await get_products_with_orders(session=session)
-    for product in products:
-        print(product.id, product.title, product.price, "orders:")
-        for order in product.orders:
-            print(order.id, order.promocode)
-
-    
-async def main():
-    async with db_helper.session_factory() as session:
-        await demo_m2m(session=session)
-
-        # # await create_user(session=session, username="Bob", age=34)
-        # await get_user_name(session=session, username="Bob")
-        # await create_profiles(session=session, fst_name="Nick", lst_name="Ralley", user_id=bob.id)
-        # await users_with_profiles(session=session)
-        # await create_post(session=session,
-        #                   title="Football",
-        #                   body="Sensational lose of Argentina",
-        #                   date=date(2026,7,8),
-        #                   user_id = bob.id
-        #                   )
-        # await users_with_posts(session=session)
-        # await posts_with_user(session=session)
-        # await users_with_profiles_and_posts(session=session)
-
-
-if __name__=="__main__":
-     asyncio.run(main())

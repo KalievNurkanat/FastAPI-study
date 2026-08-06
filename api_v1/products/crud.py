@@ -1,24 +1,53 @@
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.engine import Result
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from core.models import Product
+from users.schemas import UserSchema
 
 from .schemas import ProductUpdate
 
 
-async def get_products(session: AsyncSession) -> list[Product]:
+async def get_products(
+        session: AsyncSession
+        ) -> list[Product]:
     stmt = select(Product).order_by(Product.id)
     result: Result = await session.execute(stmt)
     products = result.scalars().all()
     return products
 
 
-async def get_product(session: AsyncSession, product_id: int) -> Product | None:
+async def get_product(
+    session: AsyncSession, product_id: int
+    )-> Product | None:
     return await session.get(Product, product_id)
 
 
-async def create_product(session: AsyncSession, product: Product) -> Product:
+async def get_products_with_orders(
+    session: AsyncSession
+    ) -> list[Product]:
+    stmt = (
+        select(Product).
+        options(selectinload(Product.orders),
+        )
+        .order_by(Product.id)
+    )
+    product = await session.scalars(stmt)
+    return list(product)
+
+
+async def create_product(
+        session: AsyncSession,
+        product: Product,
+        # auth_user: UserSchema 
+        ) -> Product:
+    # if not auth_user:
+    #     raise HTTPException(
+    #         status_code=401,
+    #         detail="Not authorized user"
+    #     )
     product_in = Product(**product.model_dump())
     session.add(product_in)
     await session.commit()
@@ -43,6 +72,7 @@ async def delete_product(
 ) -> None:
     await session.delete(product)
     await session.commit()
+
 
 
 

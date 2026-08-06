@@ -5,7 +5,6 @@ class ProductBase(BaseModel):
     title: str
     description: str
     price: int
-    rating: int
 
 class ProductCreate(ProductBase):
     pass
