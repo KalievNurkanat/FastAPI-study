@@ -1,5 +1,12 @@
-from sqlalchemy.ext.asyncio import AsyncSession, async_scoped_session, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_scoped_session,
+    async_sessionmaker,
+    create_async_engine,
+)
+
 from core.config import settings
+
 # from asyncio import current_task
 
 
@@ -29,9 +36,10 @@ class DatabaseHelper:
             await session.close()
 
 
-db_helper = DatabaseHelper(url=settings.db_url,
-                            echo=settings.db_echo
-                        )
+db_helper = DatabaseHelper(
+                url=settings.db.db_url,
+                echo=settings.db.db_echo
+        )
 
 
 

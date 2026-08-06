@@ -1,10 +1,13 @@
-from fastapi import APIRouter, HTTPException, Depends
-from .schemas import Product, ProductCreate, ProductUpdate
-from . import crud
-from core.models import db_helper
-from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from api_v1.products.dependencies import product_by_id
+from core.models import db_helper
+
+from . import crud
+from .schemas import Product, ProductCreate, ProductUpdate
 
 router = APIRouter(tags=["Products"])
 

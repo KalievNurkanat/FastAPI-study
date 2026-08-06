@@ -1,11 +1,13 @@
-from .base import Base
-from sqlalchemy.orm import Mapped, relationship
-from sqlalchemy import CheckConstraint
 from typing import TYPE_CHECKING
 
+from sqlalchemy import CheckConstraint
+from sqlalchemy.orm import Mapped, relationship
+
+from .base import Base
+
 if TYPE_CHECKING:
-    from .orders import Order
     from .association import OrderProduct
+    from .orders import Order
 
 
 class Product(Base):

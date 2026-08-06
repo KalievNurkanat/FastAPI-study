@@ -1,11 +1,11 @@
 import asyncio
-from sqlalchemy.ext.asyncio import AsyncSession
-from core.models import db_helper, User, Profile, Post
 from datetime import date
+
 from sqlalchemy import select
-from sqlalchemy.orm import joinedload, selectinload, Mapped
-from core.models import Order, Product
-from core.models import OrderProduct
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import Mapped, joinedload, selectinload
+
+from core.models import Order, OrderProduct, Post, Product, Profile, User, db_helper
 
 
 async def create_user(session: AsyncSession,
@@ -176,7 +176,8 @@ async def get_products_with_orders(session: AsyncSession) -> list[Product]:
     stmt = (
         select(Product).
         options(selectinload(Product.orders),
-        ).order_by(Product.id)
+        )
+        .order_by(Product.id)
     )
     product = await session.scalars(stmt)
     return list(product)

@@ -1,7 +1,9 @@
-from .base import Base
-from sqlalchemy.orm import mapped_column, Mapped
+import datetime
+
 from sqlalchemy import String, Text
-import datetime 
+from sqlalchemy.orm import Mapped, mapped_column
+
+from .base import Base
 from .mixins import UserMixin
 
 

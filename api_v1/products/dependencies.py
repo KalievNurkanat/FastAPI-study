@@ -1,9 +1,13 @@
 from typing import Annotated
-from fastapi import Path, HTTPException, Depends
+
+from fastapi import Depends, HTTPException, Path
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from core.models import db_helper
+
 from . import crud
 from .schemas import Product
-from core.models import db_helper
+
 
 async def product_by_id(
         product_id: Annotated[int, Path],
@@ -11,6 +15,7 @@ async def product_by_id(
                                         ) -> Product:
 
         product = await crud.get_product(session=session, product_id=product_id)
+
         if product is not None:
                 return product
         

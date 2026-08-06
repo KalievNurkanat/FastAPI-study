@@ -1,12 +1,14 @@
-from .base import Base
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import func
 from datetime import datetime
 from typing import TYPE_CHECKING
 
+from sqlalchemy import func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .base import Base
+
 if TYPE_CHECKING:
-    from .products import Product
     from .association import OrderProduct
+    from .products import Product
 
 class Order(Base):
     promocode: Mapped[str | None]

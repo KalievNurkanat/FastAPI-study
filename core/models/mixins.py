@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
-from sqlalchemy.orm import mapped_column, Mapped, relationship, declared_attr
+
 from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, declared_attr, mapped_column, relationship
 
 if TYPE_CHECKING:
     from .users import User
