@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api_v1.demo_auth.demo_jwt_auth import get_current_auth_user
 from api_v1.products import crud
 from api_v1.products.dependencies import product_by_id
-from api_v1.products.schemas import Product, ProductCreate, ProductUpdate
+from api_v1.products.schemas import Product, ProductBasic, ProductCreate, ProductUpdate
 from core.models import db_helper
 from users.schemas import UserSchema
 
@@ -18,6 +18,13 @@ async def get_products(
     session: Annotated = Depends(db_helper.session_deb)
     ) -> list[Product]:
     return await crud.get_products(session=session)
+
+
+@router.get("/with-orders", response_model=list[ProductBasic])
+async def get_products_with_orders(
+    session: AsyncSession = Depends(db_helper.session_deb)
+) -> list[ProductBasic]:
+    return await crud.get_products_with_orders(session=session)
 
 
 @router.post("/", response_model=ProductCreate)
@@ -38,13 +45,6 @@ async def get_product(product_id: int,
     raise HTTPException(
         status_code=404
     )
-
-
-@router.get("/products-with-orders")
-async def get_products_with_orders(
-    session: AsyncSession = Depends(db_helper.session_deb)
-) -> list[Product]:
-    return await crud.get_products_with_orders(session)
 
 
 @router.put("/{product_id}")

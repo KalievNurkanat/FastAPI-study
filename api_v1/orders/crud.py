@@ -50,7 +50,7 @@ async def create_order(session: AsyncSession,
     await session.refresh(order)
     stmt = (
         select(Order)
-        .where(Order.id == order.id)
+        .where(Order.id== order.id)
         .options(
             selectinload(Order.product_details)
             .selectinload(OrderProduct.product)
@@ -76,15 +76,5 @@ async def get_orders_with_products(
     return list(orders)
 
 
-async def get_orders_from_association(
-        session: AsyncSession
-        ) -> list[Order]:
-    stmt = (
-        select(Order).
-        options(selectinload(Order.product_details).joinedload(OrderProduct.product),)
-        .order_by(Order.id)
-    )
-    orders = await session.scalars(stmt)
-    return list(orders)
 
 
