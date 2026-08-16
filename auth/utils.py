@@ -57,7 +57,10 @@ def validate_password(
     password: str,
     hashed_password: bcrypt
 ) -> bool:
-    return bcrypt.checkpw(password.encode(), hashed_password)
+    return bcrypt.checkpw(
+        password.encode(), 
+        hashed_password
+    )
 
 
 

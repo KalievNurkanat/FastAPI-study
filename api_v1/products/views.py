@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from api_v1.demo_auth.demo_jwt_auth import get_current_auth_user
+from api_v1.demo_auth.validation import get_current_auth_user
 from api_v1.products import crud
 from api_v1.products.dependencies import product_by_id
 from api_v1.products.schemas import Product, ProductBasic, ProductCreate, ProductUpdate

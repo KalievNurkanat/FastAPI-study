@@ -15,6 +15,7 @@ class AuthJWT(BaseModel):
     public_key_path: Path = BASE_DIR / "certs" / "jwt-public.pem"
     algorithm: str = "RS256"
     access_token_expire_mins: int = 5
+    refresh_token_expire_mins: int = 10
 
 
 class Settings(BaseSettings):

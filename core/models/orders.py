@@ -11,7 +11,6 @@ if TYPE_CHECKING:
     from .products import Product
 
 class Order(Base):
-    promocode: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(),
         default=datetime.now(timezone.utc)
@@ -25,6 +24,7 @@ class Order(Base):
         back_populates="order",
         overlaps="orders, products"
     )
+
 
     
 

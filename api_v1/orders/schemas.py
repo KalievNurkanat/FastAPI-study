@@ -38,4 +38,3 @@ class OrderCreate(BaseModel):
     promocode: str | None
     product_details: list[OrderProductRead]
     created_at: datetime
-
